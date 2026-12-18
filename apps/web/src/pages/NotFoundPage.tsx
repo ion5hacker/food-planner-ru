@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
+import { Page } from '../layout/Page';
 
 export function NotFoundPage() {
   return (
-    <main className="mx-auto max-w-md p-6">
-      <h1 className="text-2xl font-bold">Страница не найдена</h1>
-      <Link className="mt-4 inline-block text-green-700 underline" to="/">
+    <Page title="Страница не найдена">
+      <Link className="font-semibold text-primary underline" to="/">
         На главную
       </Link>
-    </main>
+    </Page>
   );
 }

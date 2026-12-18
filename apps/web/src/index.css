@@ -1,1 +1,80 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/manrope';
+
+/* Тёмная тема включается классом .dark на <html> (см. src/theme). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Палитра «Сытой недели».
+ * Базилик — основной цвет (действия, активное), паприка — акцент (бюджет, важное),
+ * тёплый фон «льняная скатерть». Значения меняются через переменные, классы — через @theme.
+ */
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-muted: #f2efe8;
+  --text: #1d1f1c;
+  --text-muted: #5d635c;
+  --border: #e4e1da;
+  --primary: #2f7d4f;
+  --primary-strong: #24633e;
+  --primary-soft: #e3f1e8;
+  --on-primary: #ffffff;
+  --accent: #c8532a;
+  --accent-soft: #fbe6dc;
+  --danger: #b3261e;
+  --focus: #2f7d4f;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #121412;
+  --surface: #1b1e1b;
+  --surface-muted: #252925;
+  --text: #eef0ec;
+  --text-muted: #a3aaa2;
+  --border: #323732;
+  --primary: #6cc08d;
+  --primary-strong: #8fd3a9;
+  --primary-soft: #1f3a29;
+  --on-primary: #0d1f14;
+  --accent: #f08c62;
+  --accent-soft: #3d2419;
+  --danger: #f2b8b5;
+  --focus: #8fd3a9;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-strong: var(--primary-strong);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-focus: var(--focus);
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--text);
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply font-sans antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}
