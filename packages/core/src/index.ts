@@ -1,0 +1,1 @@
+export { formatRub } from './money';
