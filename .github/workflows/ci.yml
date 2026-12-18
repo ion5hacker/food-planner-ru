@@ -27,6 +27,7 @@ jobs:
       - run: pnpm format:check
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm validate:data
       - run: pnpm test
       - run: pnpm build
         env:
